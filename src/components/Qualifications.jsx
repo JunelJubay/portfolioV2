@@ -46,26 +46,18 @@ export default function Qualifications() {
   const experienceData = [
     {
       id: 1,
-      title: "2 Years Web Development Experience",
-      institution: "School System Management",
-      year: "2024 - Present",
+      title: "Software Engineer",
+      institution: "O.C.S. Software Development Services",
+      year: "Aug 18, 2026 - Present",
+      description: "Building and maintaining full-stack web applications and business solutions for client projects. Developing features and supporting reporting and document workflow needs using Report Designer and Builder (including prebuilt components)."
+    },
+    {
+      id: 2,
+      title: "Web Developer",
+      institution: "Kumosoft Inc (School System Management)",
+      year: "2024 - Aug 2026",
       description: "Developed and maintained a comprehensive School System Management platform, including student enrollment, class scheduling, grade management, and reporting modules. Implemented responsive web interfaces using modern front-end technologies and integrated secure back-end functionality to streamline administrative processes and enhance user experience for students, teachers, and administrators."
     }
-
-    // {
-    //   id: 2,
-    //   title: "e-Commerce Website",
-    //   institution: "WMSU CCS",
-    //   year: "2023",
-    //   description: "Developed and maintained an e-Commerce Web for IT - Elective 2"
-    // },
-    // {
-    //   id: 3,
-    //   title: "Software Engineering",
-    //   institution: "WMSU CCS",
-    //   year: "2022",
-    //   description: "Assisted in developing Document Archiving System for WESMAARDEC in WMSU."
-    // }
   ];
 
   const certificationData = [
@@ -108,14 +100,6 @@ export default function Qualifications() {
       year: "2024",
       description: "Acquired comprehensive full-stack development skills, combining front-end and back-end expertise to build complete, functional web applications from design to deployment.",
       image: "/images/cert3.jpeg"
-    },
-    {
-      id: 6,
-      title: "Certification of Completion",
-      institution: "Zuitt",
-      year: "2024",
-      description: "Successfully completed the intensive web development program at Zuitt, demonstrating practical skills in building and deploying professional web applications.",
-      image: "/images/cert6.png"
     }
   ];
 
@@ -123,6 +107,18 @@ export default function Qualifications() {
   const projectsData = [
     {
       id: 1,
+      title: "BookEase Appointment System",
+      institution: "Personal Project",
+      year: "2026",
+      description: "A working appointment booking and management app for scheduling services with an admin workflow.",
+      image: "/images/bookease.svg",
+      technologies: ["React", "Vite", "JavaScript", "CSS"],
+      liveLink: "",
+      githubLink: "",
+      moreDescription: "BookEase is a personal project I built to handle real appointment booking flows. Users can select a service, choose an available date and time slot, and submit a booking, while the admin view can approve, complete, cancel, or delete appointments. It includes slot-conflict prevention and saves bookings in localStorage so data persists after refresh.",
+    },
+    {
+      id: 2,
       title: "School System Management",
       institution: "Work Project",
       year: "2025",
@@ -134,7 +130,7 @@ export default function Qualifications() {
       moreDescription: "A comprehensive school system management platform developed to manage student records, enrollment, grading, scheduling, and reporting. I worked on backend development, database design, and system optimization. Due to company policy and data privacy, the live system and source code cannot be shared.",
     },
     {
-      id: 2,
+      id: 3,
       title: "Snake Identification App",
       institution: "Capstone Project",
       year: "2025",
@@ -146,7 +142,7 @@ export default function Qualifications() {
       moreDescription: "This app helps users identify Philippine snake species through image recognition. Built with Flutter for cross-platform compatibility and TensorFlow for machine learning capabilities.",
     },
     {
-      id: 3,
+      id: 4,
       title: "Pokémon Web",
       institution: "Weekly Project",
       year: "2025",
@@ -158,7 +154,7 @@ export default function Qualifications() {
       moreDescription: "A feature-rich Pokémon web app that allows users to explore detailed Pokémon information, build custom teams, simulate battles, and track battle history. Uses React for the frontend and JSON Server for mock API responses.",
     },
     {
-      id: 4,
+      id: 5,
       title: "Todo List",
       institution: "Weekly Project 2",
       year: "2025",
@@ -170,14 +166,14 @@ export default function Qualifications() {
       moreDescription: "A clean, intuitive to-do list application with task prioritization, completion tracking, and responsive design. Built with React for state management and modern CSS for styling.",
     },
     {
-      id: 5,
+      id: 6,
       title: "Fast Food E-Commerce",
       institution: "IT Elective 2 Project",
       year: "2023",
       description: "Online ordering platform for food delivery",
       image: "/images/project5.jpg",
       technologies: ["PHP", "phpMyAdmin", "XAMPP"],
-      liveLink: "https://cat-bounce.com/",
+      liveLink: "",
       githubLink: "https://github.com/Annur12/e-commerce",
       moreDescription: "A full-featured fast food ordering system with menu browsing, cart functionality, and order tracking. Features responsive design for optimal viewing on all devices.",
     }
@@ -270,12 +266,14 @@ export default function Qualifications() {
           <div
             onClick={(e) => handleImageClick(e, item.image)}
             style={{
-              cursor: 'zoom-out',
-              height: '200px',
+              cursor: 'zoom-in',
+              height: '210px',
               width: '100%',
               overflow: 'hidden',
-              borderRadius: '8px',
+              borderRadius: '12px',
               marginBottom: '1rem',
+              border: '1px solid rgba(255,255,255,0.06)',
+              background: 'rgba(255,255,255,0.03)'
             }}
           >
             <img
@@ -285,10 +283,10 @@ export default function Qualifications() {
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                transition: 'transform 0.3s ease',
+                transition: 'transform 0.35s ease'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
-              onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.04)')}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
             />
           </div>
 
@@ -327,59 +325,78 @@ export default function Qualifications() {
           </div>
 
           {/* Links */}
-          <div style={{
-            display: 'flex',
-            gap: '1rem',
-          }}>
-            <a
-              href={item.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.5rem 1rem',
-                backgroundColor: '#00dbde',
-                color: 'black',
-                borderRadius: '50px',
-                textDecoration: 'none',
-                fontWeight: '500',
-                fontSize: '0.9rem',
-                transition: 'all 0.3s ease',
-              }}
-              whileHover={{
-                backgroundColor: '#fc00ff',
-                transform: 'scale(1.05)'
-              }}
-            >
-              <FiExternalLink size={14} /> Live Demo
-            </a>
-            <a
-              href={item.githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.5rem 1rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                color: 'white',
-                borderRadius: '50px',
-                textDecoration: 'none',
-                fontWeight: '500',
-                fontSize: '0.9rem',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                transition: 'all 0.3s ease',
-              }}
-              whileHover={{
-                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                transform: 'scale(1.05)'
-              }}
-            >
-              <FiGithub size={14} /> View Code
-            </a>
+          <div
+            style={{
+              display: 'flex',
+              gap: '0.75rem',
+              flexWrap: 'wrap',
+              marginTop: 'auto'
+            }}
+          >
+            {item.liveLink ? (
+              <a
+                href={item.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.7rem 1rem',
+                  backgroundColor: '#00dbde',
+                  color: '#082026',
+                  borderRadius: '10px',
+                  textDecoration: 'none',
+                  fontWeight: 700,
+                  fontSize: '0.88rem',
+                  transition: 'all 0.25s ease'
+                }}
+              >
+                <FiExternalLink size={15} /> Live Demo
+              </a>
+            ) : (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.7rem 1rem',
+                  backgroundColor: 'rgba(255,255,255,0.04)',
+                  color: 'rgba(255,255,255,0.55)',
+                  borderRadius: '10px',
+                  fontWeight: 600,
+                  fontSize: '0.88rem',
+                  border: '1px solid rgba(255,255,255,0.08)'
+                }}
+              >
+                Private / Internal
+              </span>
+            )}
+            {item.githubLink ? (
+              <a
+                href={item.githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.7rem 1rem',
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  color: 'white',
+                  borderRadius: '10px',
+                  textDecoration: 'none',
+                  fontWeight: 600,
+                  fontSize: '0.88rem',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  transition: 'all 0.25s ease'
+                }}
+              >
+                <FiGithub size={15} /> Code
+              </a>
+            ) : null}
           </div>
         </div>
       );
@@ -562,130 +579,115 @@ export default function Qualifications() {
       initial={{ opacity: 0 }}
       animate={inView ? { opacity: 1 } : {}}
       transition={{ duration: 0.8 }}
-      style={{
-        padding: '6rem 2rem',
-        maxWidth: '1200px',
-        margin: '0 auto',
-        position: 'relative',
-        backgroundColor: '#1a1a2e'
-      }}
+      className="section"
+      style={{ scrollMarginTop: '80px' }}
     >
-      {/* Section title */}
-      <motion.h2
-        initial={{ y: -50, opacity: 0 }}
-        animate={inView ? { y: 0, opacity: 1 } : {}}
-        transition={{ delay: 0.2, duration: 0.8 }}
-        style={{
-          fontSize: '2.5rem',
-          fontWeight: '700',
-          marginBottom: '3rem',
-          textAlign: 'center',
-          color: '#00dbde',
-          position: 'relative'
-        }}
-      >
-        Qualifications
-        <motion.span
-          initial={{ width: 0 }}
-          animate={inView ? { width: '100px' } : {}}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          style={{
-            height: '4px',
-            backgroundColor: '#00dbde',
-            margin: '0.5rem auto 0',
-            borderRadius: '2px'
-          }}
-        />
-      </motion.h2>
+      <div className="section-header">
+        <span className="section-kicker">My journey</span>
+        <h2 className="section-title">
+          Qualifications <span>&amp; Work</span>
+        </h2>
+        <div className="section-line" />
+        <p className="section-subtitle">
+          Education, experience, certifications, and projects that shaped my growth as a developer.
+        </p>
+      </div>
 
       {/* Tab navigation */}
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        gap: '1rem',
-        marginBottom: '3rem',
-        flexWrap: 'wrap'
-      }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '0.75rem',
+          marginBottom: '2.5rem',
+          flexWrap: 'wrap'
+        }}
+      >
         {[
           { id: 'education', label: 'Education', icon: <FaGraduationCap /> },
           { id: 'experience', label: 'Experience', icon: <FaBriefcase /> },
           { id: 'certifications', label: 'Certifications', icon: <FaAward /> },
           { id: 'projects', label: 'Projects', icon: <FaCode /> }
-        ].map((tab) => (
-          <motion.button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            style={{
-              padding: '0.75rem 1.5rem',
-              borderRadius: '50px',
-              backgroundColor: activeTab === tab.id
-                ? 'rgba(0, 219, 222, 0.2)'
-                : 'rgba(255, 255, 255, 0.05)',
-              border: activeTab === tab.id
-                ? '1px solid rgba(0, 219, 222, 0.5)'
-                : '1px solid rgba(255, 255, 255, 0.1)',
-              color: 'white',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              transition: 'all 0.3s ease',
-            }}
-            whileHover={{
-              backgroundColor: activeTab === tab.id
-                ? 'rgba(0, 219, 222, 0.3)'
-                : 'rgba(255, 255, 255, 0.1)',
-            }}
-          >
-            {tab.icon}
-            {tab.label}
-          </motion.button>
-        ))}
+        ].map((tab) => {
+          const active = activeTab === tab.id;
+          return (
+            <motion.button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.2, duration: 0.4 }}
+              style={{
+                padding: '0.85rem 1.35rem',
+                borderRadius: '12px',
+                backgroundColor: active ? 'rgba(0, 219, 222, 0.12)' : 'rgba(255, 255, 255, 0.04)',
+                border: active ? '1px solid rgba(0, 219, 222, 0.45)' : '1px solid rgba(255, 255, 255, 0.08)',
+                color: active ? '#eaffff' : 'rgba(255,255,255,0.78)',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.55rem',
+                transition: 'all 0.25s ease',
+                fontSize: '0.95rem',
+                fontWeight: 600,
+                boxShadow: active ? '0 8px 24px rgba(0, 219, 222, 0.12)' : 'none'
+              }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              {tab.icon}
+              {tab.label}
+            </motion.button>
+          );
+        })}
       </div>
 
       {/* Content grid */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr',
-        gap: '1.5rem'
-      }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: activeTab === 'projects' || activeTab === 'certifications' ? 'repeat(auto-fit, minmax(320px, 1fr))' : '1fr',
+          gap: '1.25rem'
+        }}
+      >
         {getActiveData().map((item, index) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.5 + index * 0.1, duration: 0.6 }}
+            transition={{ delay: 0.25 + index * 0.08, duration: 0.5 }}
             style={{
-              backgroundColor: 'rgba(26, 26, 46, 0.8)',
+              backgroundColor: 'rgba(20, 22, 48, 0.72)',
               backdropFilter: 'blur(10px)',
-              borderRadius: '12px',
-              padding: '2rem',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)',
+              borderRadius: '18px',
+              padding: activeTab === 'projects' || activeTab === 'certifications' ? '1.5rem' : '2rem',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.18)',
               position: 'relative',
               overflow: 'hidden',
-              transition: 'all 0.3s ease'
+              transition: 'all 0.3s ease',
+              cursor: activeTab === 'projects' ? 'pointer' : 'default'
             }}
             whileHover={{
-              transform: activeTab !== 'projects' && activeTab !== 'certifications' ? 'translateY(-5px)' : 'none',
-              boxShadow: activeTab !== 'projects' && activeTab !== 'certifications' ? '0 15px 40px rgba(0, 219, 222, 0.3)' : '0 10px 30px rgba(0, 0, 0, 0.2)'
+              y: -4,
+              boxShadow: '0 18px 40px rgba(0, 0, 0, 0.28)',
+              borderColor: 'rgba(0, 219, 222, 0.28)'
             }}
             onClick={activeTab === 'projects' ? () => setSelectedProject(item) : undefined}
           >
             {/* Timeline indicator for non-project items */}
             {activeTab !== 'projects' && activeTab !== 'certifications' && (
-              <div style={{
-                position: 'absolute',
-                left: '2rem',
-                top: '2.5rem',
-                bottom: '2.5rem',
-                width: '4px',
-                backgroundColor: '#00dbde',
-                borderRadius: '2px'
-              }} />
+              <div
+                style={{
+                  position: 'absolute',
+                  left: '2rem',
+                  top: '2.2rem',
+                  bottom: '2.2rem',
+                  width: '3px',
+                  background: 'linear-gradient(180deg, #00dbde, rgba(0,219,222,0.1))',
+                  borderRadius: '999px'
+                }}
+              />
             )}
 
             {renderContent(item)}
@@ -875,58 +877,66 @@ export default function Qualifications() {
               </div>
             </div>
 
-            <div style={{
-              display: 'flex',
-              gap: '1rem',
-              marginTop: '2rem',
-            }}>
-              <a
-                href={selectedProject.liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '0.75rem 1.5rem',
-                  backgroundColor: '#00dbde',
-                  color: 'black',
-                  borderRadius: '50px',
-                  textDecoration: 'none',
-                  fontWeight: '500',
-                  transition: 'all 0.3s ease',
-                }}
-                whileHover={{
-                  backgroundColor: '#fc00ff',
-                  transform: 'scale(1.05)'
-                }}
-              >
-                <FiExternalLink /> Live Demo
-              </a>
-              <a
-                href={selectedProject.githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '0.75rem 1.5rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                  color: 'white',
-                  borderRadius: '50px',
-                  textDecoration: 'none',
-                  fontWeight: '500',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  transition: 'all 0.3s ease',
-                }}
-                whileHover={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                  transform: 'scale(1.05)'
-                }}
-              >
-                <FiGithub /> View Code
-              </a>
+            <div style={{ display: 'flex', gap: '0.85rem', marginTop: '2rem', flexWrap: 'wrap' }}>
+              {selectedProject.liveLink ? (
+                <a
+                  href={selectedProject.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.85rem 1.35rem',
+                    backgroundColor: '#00dbde',
+                    color: '#082026',
+                    borderRadius: '10px',
+                    textDecoration: 'none',
+                    fontWeight: 700,
+                    transition: 'all 0.3s ease'
+                  }}
+                >
+                  <FiExternalLink /> Live Demo
+                </a>
+              ) : (
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.85rem 1.35rem',
+                    backgroundColor: 'rgba(255,255,255,0.05)',
+                    color: 'rgba(255,255,255,0.6)',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    fontWeight: 600
+                  }}
+                >
+                  Private project
+                </span>
+              )}
+              {selectedProject.githubLink ? (
+                <a
+                  href={selectedProject.githubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.85rem 1.35rem',
+                    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                    color: 'white',
+                    borderRadius: '10px',
+                    textDecoration: 'none',
+                    fontWeight: 600,
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    transition: 'all 0.3s ease'
+                  }}
+                >
+                  <FiGithub /> View Code
+                </a>
+              ) : null}
             </div>
           </motion.div>
         </motion.div>

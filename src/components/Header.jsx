@@ -6,19 +6,14 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [scrolled, setScrolled] = useState(false);
 
   const navItems = [
     { id: 'hero', label: 'Home' },
-    { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'qualifications', label: 'Qualifications' },
     { id: 'contact', label: 'Contact' }
   ];
-
-  // const handleViewBlog = () => {
-  //   window.open('https://elvinsblog.netlify.app/', '_blank');
-  //   if (isMobile) setIsMenuOpen(false);
-  // };
 
   useEffect(() => {
     const handleResize = () => {
@@ -32,7 +27,8 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navItems.map(item => {
+      setScrolled(window.scrollY > 20);
+      const sections = navItems.map((item) => {
         const element = document.getElementById(item.id);
         return {
           id: item.id,
@@ -42,32 +38,29 @@ export default function Header() {
         };
       });
 
-      const scrollPosition = window.scrollY + 100;
-
+      const scrollPosition = window.scrollY + 120;
       let currentSection = 'hero';
       for (const section of sections) {
         if (!section.element) continue;
-
         const sectionBottom = section.top + section.height;
         if (scrollPosition >= section.top && scrollPosition < sectionBottom) {
           currentSection = section.id;
           break;
         }
       }
-
       setActiveSection(currentSection);
     };
 
     window.addEventListener('scroll', handleScroll);
-
     handleScroll();
-
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [navItems]);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
-    return () => { document.body.style.overflow = 'auto'; };
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
   }, [isMenuOpen]);
 
   const scrollToSection = (id) => {
@@ -85,124 +78,131 @@ export default function Header() {
   return (
     <>
       <motion.header
-        initial={{ opacity: 0, y: -50 }}
+        initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         style={{
-          height: '80px',
+          height: '76px',
           position: 'fixed',
           top: 0,
           left: 0,
           right: 0,
-          padding: '1.5rem clamp(1rem, 5vw, 2rem)',
-          background: 'rgba(26, 26, 46, 0.9)',
-          backdropFilter: 'blur(10px)',
+          padding: '0 clamp(1rem, 5vw, 2.5rem)',
+          background: scrolled ? 'rgba(15, 16, 36, 0.92)' : 'rgba(15, 16, 36, 0.72)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
           zIndex: 1000,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+          borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(255, 255, 255, 0.04)',
+          boxShadow: scrolled ? '0 10px 30px rgba(0,0,0,0.2)' : 'none',
+          transition: 'all 0.3s ease'
         }}
       >
-
-        <motion.div
+        <motion.button
           onClick={() => scrollToSection('hero')}
+          aria-label="Go to top"
           style={{
-            fontSize: '1.8rem',
-            fontWeight: 700,
-            color: '#00dbde',
+            fontSize: '1.55rem',
+            fontWeight: 800,
+            color: '#ffffff',
             cursor: 'pointer',
-            transition: 'all 0.3s ease'
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            letterSpacing: '-0.02em'
           }}
-          whileHover={{
-            scale: 1.05,
-            color: '#fc00ff'
-          }}
+          whileHover={{ scale: 1.02 }}
         >
-          Junel.
-        </motion.div>
+          Junel<span style={{ color: '#00dbde' }}>.</span>
+        </motion.button>
 
         {!isMobile && (
           <motion.nav
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            style={{ display: 'flex', gap: 'clamp(1rem, 2vw, 2rem)', alignItems: 'center' }}
+            transition={{ delay: 0.2 }}
+            style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}
           >
             {navItems.map((item) => (
-              <motion.div
+              <motion.button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
                 style={{
-                  color: activeSection === item.id ? '#00dbde' : 'white',
-                  fontSize: 'clamp(0.9rem, 1vw, 1rem)',
+                  color: activeSection === item.id ? '#ffffff' : 'rgba(255,255,255,0.72)',
+                  fontSize: '0.95rem',
                   fontWeight: 500,
                   position: 'relative',
-                  padding: '0.5rem 0',
+                  padding: '0.7rem 1rem',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
-                  transition: 'all 0.3s ease'
+                  background: activeSection === item.id ? 'rgba(255,255,255,0.05)' : 'transparent',
+                  border: 'none',
+                  borderRadius: '10px',
+                  transition: 'all 0.25s ease'
                 }}
-                whileHover={{
-                  color: '#fc00ff',
-                  y: -2
-                }}
+                whileHover={{ color: '#ffffff', backgroundColor: 'rgba(255,255,255,0.06)' }}
               >
                 {item.label}
                 {activeSection === item.id && (
                   <motion.span
                     style={{
                       position: 'absolute',
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      height: '2px',
-                      backgroundColor: '#00dbde'
+                      bottom: '6px',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: '16px',
+                      height: '3px',
+                      background: 'linear-gradient(90deg, #00dbde, #7af7d8)',
+                      borderRadius: '999px'
                     }}
                     layoutId="activeIndicator"
                   />
                 )}
-              </motion.div>
+              </motion.button>
             ))}
-
-            {/* <motion.button
-              onClick={handleViewBlog}
+            <motion.button
+              onClick={() => scrollToSection('contact')}
+              whileHover={{ scale: 1.03, boxShadow: '0 8px 24px rgba(0,219,222,0.28)' }}
+              whileTap={{ scale: 0.98 }}
               style={{
-                padding: '0.7rem 1.8rem',
-                backgroundColor: '#00dbde',
+                marginLeft: '0.75rem',
+                padding: '0.75rem 1.25rem',
+                background: 'linear-gradient(135deg, #00dbde, #37e7c0)',
+                color: '#082026',
                 border: 'none',
-                borderRadius: '50px',
-                color: 'black',
-                fontWeight: 600,
-                cursor: 'pointer',
+                borderRadius: '10px',
+                fontWeight: 700,
                 fontSize: '0.9rem',
-                boxShadow: '0 4px 15px rgba(0, 219, 222, 0.3)',
-                marginLeft: '1rem',
-                transition: 'all 0.3s ease'
+                cursor: 'pointer',
+                boxShadow: '0 6px 18px rgba(0,219,222,0.2)'
               }}
-              whileHover={{
-                scale: 1.05,
-                backgroundColor: '#fc00ff'
-              }}
-              whileTap={{ scale: 0.95 }}
             >
-              Tour Blog
-            </motion.button> */}
+              Let&apos;s Talk
+            </motion.button>
           </motion.nav>
         )}
 
         {isMobile && (
           <motion.button
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             style={{
-              background: 'transparent',
-              border: 'none',
+              background: 'rgba(255,255,255,0.05)',
+              border: '1px solid rgba(255,255,255,0.1)',
               color: 'white',
-              fontSize: '1.5rem',
+              fontSize: '1.2rem',
               cursor: 'pointer',
-              zIndex: 1001
+              zIndex: 1001,
+              width: 44,
+              height: 44,
+              borderRadius: '10px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center'
             }}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            whileTap={{ scale: 0.9 }}
+            whileTap={{ scale: 0.96 }}
           >
             {isMenuOpen ? <FaTimes /> : <FaBars />}
           </motion.button>
@@ -213,70 +213,62 @@ export default function Header() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.25 }}
           style={{
             position: 'fixed',
-            top: 0,
+            top: 76,
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(26, 26, 46, 0.98)',
+            background: 'rgba(10, 11, 28, 0.96)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
             zIndex: 999,
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: '2rem',
-            padding: '6rem 1rem 2rem'
+            padding: '1.25rem',
+            gap: '0.5rem'
           }}
         >
-          {navItems.map((item) => (
-            <motion.div
+          {navItems.map((item, index) => (
+            <motion.button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.04 }}
               style={{
-                color: activeSection === item.id ? '#00dbde' : 'white',
-                fontSize: '1.5rem',
+                color: activeSection === item.id ? '#00dbde' : 'rgba(255,255,255,0.9)',
+                fontSize: '1.05rem',
                 fontWeight: 500,
-                padding: '0.5rem 1rem',
+                padding: '1rem 1rem',
                 cursor: 'pointer',
                 width: '100%',
-                textAlign: 'center',
-                transition: 'all 0.3s ease'
-              }}
-              whileHover={{
-                color: '#fc00ff',
-                x: 10
+                textAlign: 'left',
+                background: activeSection === item.id ? 'rgba(0, 219, 222, 0.08)' : 'rgba(255,255,255,0.03)',
+                border: '1px solid rgba(255,255,255,0.06)',
+                borderRadius: '12px'
               }}
             >
               {item.label}
-            </motion.div>
+            </motion.button>
           ))}
-
-          {/* <motion.button
-            onClick={handleViewBlog}
+          <motion.button
+            onClick={() => scrollToSection('contact')}
             style={{
-              padding: '1rem 2.5rem',
-              backgroundColor: '#00dbde',
+              marginTop: '0.75rem',
+              padding: '1rem 1.25rem',
+              background: 'linear-gradient(135deg, #00dbde, #37e7c0)',
+              color: '#082026',
               border: 'none',
-              borderRadius: '50px',
-              color: 'black',
-              fontWeight: 600,
-              cursor: 'pointer',
+              borderRadius: '12px',
+              fontWeight: 700,
               fontSize: '1rem',
-              marginTop: '1rem',
-              boxShadow: '0 4px 15px rgba(0, 219, 222, 0.3)',
-              transition: 'all 0.3s ease'
+              cursor: 'pointer'
             }}
-            whileHover={{
-              scale: 1.05,
-              backgroundColor: '#fc00ff'
-            }}
-            whileTap={{ scale: 0.95 }}
           >
-            Tour Blog
-          </motion.button> */}
+            Let&apos;s Talk
+          </motion.button>
         </motion.div>
       )}
     </>
