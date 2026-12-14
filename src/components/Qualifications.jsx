@@ -107,6 +107,18 @@ export default function Qualifications() {
   const projectsData = [
     {
       id: 1,
+      title: "SpendWise Expense Tracker",
+      institution: "Personal Project",
+      year: "2026",
+      description: "A personal expense tracker and budget dashboard for managing daily spending and monthly budgets.",
+      image: "/images/spendwise.svg",
+      technologies: ["React", "Vite", "JavaScript", "CSS"],
+      liveLink: "",
+      githubLink: "",
+      moreDescription: "SpendWise is a personal project I built to make expense tracking simple and practical. It lets users add, edit, and delete transactions, set a monthly budget, filter records by month/category/search, and view spending breakdowns by category. Data is saved in localStorage so expenses persist after refresh.",
+    },
+    {
+      id: 2,
       title: "BookEase Appointment System",
       institution: "Personal Project",
       year: "2026",
