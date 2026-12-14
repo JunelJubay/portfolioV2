@@ -49,7 +49,7 @@ export default function Qualifications() {
       title: "Software Engineer",
       institution: "O.C.S. Software Development Services",
       year: "Aug 18, 2026 - Present",
-      description: "Building and maintaining full-stack web applications and business solutions for client projects. Developing features and supporting reporting and document workflow needs using Report Designer and Builder (including prebuilt components)."
+      description: "Building and maintaining full-stack web applications and business solutions for client projects, including insurance websites such as Insurica (https://insurica.com/). Developing features and supporting reporting and document workflow needs using Report Designer and Builder (including prebuilt components)."
     },
     {
       id: 2,
@@ -130,7 +130,19 @@ export default function Qualifications() {
       moreDescription: "BookEase is a personal project I built to handle real appointment booking flows. Users can select a service, choose an available date and time slot, and submit a booking, while the admin view can approve, complete, cancel, or delete appointments. It includes slot-conflict prevention and saves bookings in localStorage so data persists after refresh.",
     },
     {
-      id: 2,
+      id: 3,
+      title: "Insurica Website",
+      institution: "Work Project (O.C.S.)",
+      year: "2026",
+      description: "Insurance company website project I worked on through O.C.S. Software Development Services.",
+      image: "/images/insurica.jpg",
+      technologies: ["Sails.js", "React", "Node.js", "HTML/CSS"],
+      liveLink: "https://insurica.com/",
+      githubLink: "",
+      moreDescription: "Insurica is one of the insurance website projects I handled at O.C.S. Software Development Services. I contributed to building and maintaining web features and UI implementation for this client project.",
+    },
+    {
+      id: 4,
       title: "School System Management",
       institution: "Work Project",
       year: "2025",
@@ -155,15 +167,15 @@ export default function Qualifications() {
     },
     {
       id: 4,
-      title: "Pokémon Web",
+      title: "PokÃƒÂ©mon Web",
       institution: "Weekly Project",
       year: "2025",
-      description: "Comprehensive Pokémon encyclopedia with team building features",
+      description: "Comprehensive PokÃƒÂ©mon encyclopedia with team building features",
       image: "/images/project2.jpg",
       technologies: ["React", "CSS", "JSON Server"],
       liveLink: "https://pokemonhehe.netlify.app/",
       githubLink: "https://github.com/Vin0210/Pokemon",
-      moreDescription: "A feature-rich Pokémon web app that allows users to explore detailed Pokémon information, build custom teams, simulate battles, and track battle history. Uses React for the frontend and JSON Server for mock API responses.",
+      moreDescription: "A feature-rich PokÃƒÂ©mon web app that allows users to explore detailed PokÃƒÂ©mon information, build custom teams, simulate battles, and track battle history. Uses React for the frontend and JSON Server for mock API responses.",
     },
     {
       id: 5,
@@ -365,7 +377,7 @@ export default function Qualifications() {
                   transition: 'all 0.25s ease'
                 }}
               >
-                <FiExternalLink size={15} /> Live Demo
+                <FiExternalLink size={15} /> {item.institution.includes("O.C.S.") ? "Live Site" : "Live Demo"}
               </a>
             ) : (
               <span
@@ -908,7 +920,7 @@ export default function Qualifications() {
                     transition: 'all 0.3s ease'
                   }}
                 >
-                  <FiExternalLink /> Live Demo
+                  <FiExternalLink /> {selectedProject.institution.includes("O.C.S.") ? "Live Site" : "Live Demo"}
                 </a>
               ) : (
                 <span
