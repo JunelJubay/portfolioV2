@@ -107,18 +107,6 @@ export default function Qualifications() {
   const projectsData = [
     {
       id: 1,
-      title: "Insurica Website",
-      institution: "Work Project (O.C.S.)",
-      year: "2026",
-      description: "Insurance company website project I worked on through O.C.S. Software Development Services.",
-      image: "/images/insurica.jpg",
-      technologies: ["Sails.js", "React", "Node.js", "HTML/CSS"],
-      liveLink: "https://insurica.com/",
-      githubLink: "",
-      moreDescription: "Insurica is one of the insurance website projects I handled at O.C.S. Software Development Services. I contributed to building and maintaining web features and UI implementation for this client project.",
-    },
-    {
-      id: 2,
       title: "School System Management",
       institution: "Work Project",
       year: "2025",
@@ -128,6 +116,18 @@ export default function Qualifications() {
       liveLink: "",
       githubLink: "",
       moreDescription: "A comprehensive school system management platform developed to manage student records, enrollment, grading, scheduling, and reporting. I worked on backend development, database design, and system optimization. Due to company policy and data privacy, the live system and source code cannot be shared.",
+    },
+    {
+      id: 2,
+      title: "Insurica Website",
+      institution: "Work Project (O.C.S.)",
+      year: "2026",
+      description: "Insurance company website project I worked on through O.C.S. Software Development Services.",
+      image: "/images/insurica-website.jpg",
+      technologies: ["Sails.js", "React", "Node.js", "HTML/CSS"],
+      liveLink: "https://insurica.com/",
+      githubLink: "",
+      moreDescription: "Insurica is one of the insurance website projects I handled at O.C.S. Software Development Services. I contributed to building and maintaining web features and UI implementation for this client project.",
     },
     {
       id: 3,
